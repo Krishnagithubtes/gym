@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Diet Plan - Gym Analysis System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 style="text-align: center; margin-bottom: 30px;">Your Personalized Diet Plan 🍽️</h2>
+    
+    {% if user_info %}
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-value">{{ user_info.diet_plan.daily_calories }}</div>
+            <div>Daily Calories</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ user_info.diet_plan.protein }}</div>
+            <div>Protein</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ user_info.diet_plan.carbs }}</div>
+            <div>Carbs</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ user_info.diet_plan.fats }}</div>
+            <div>Fats</div>
+        </div>
+    </div>
+    
+    <div style="margin-top: 30px;">
+        <h3>Plan Type: {{ user_info.diet_plan.plan_type }}</h3>
+        <p style="color: #666;">Goal: {{ user_info.goal|title }}</p>
+    </div>
+    
+    <div style="margin-top: 30px;">
+        <h3>Recommended Meals</h3>
+        <ul class="meal-list">
+            {% for meal in user_info.diet_plan.meals %}
+            <li>{{ meal }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    
+    <div style="margin-top: 30px; background: #e3f2fd; padding: 20px; border-radius: 8px;">
+        <h3>💡 Tips for Success</h3>
+        <ul style="margin-left: 20px; color: #666;">
+            <li>Drink at least 8 glasses of water daily</li>
+            <li>Eat meals at regular intervals</li>
+            <li>Include variety in your food choices</li>
+            <li>Monitor portion sizes</li>
+            <li>Stay consistent with your plan</li>
+        </ul>
+    </div>
+    
+    {% endif %}
+    
+    <div style="text-align: center; margin-top: 20px;">
+        <a href="{{ url_for('dashboard') }}" style="color: #667eea;">← Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,111 @@
+{
+  "john_doe": {
+    "name": "John Doe",
+    "age": 25,
+    "gender": "male",
+    "goal": "lose",
+    "start_date": "2025-09-08",
+    "initial_data": {
+      "height": 175,
+      "weight": 80,
+      "bmi": 26.12,
+      "bmr": 1858.02
+    },
+    "current_data": {
+      "height": 175,
+      "weight": 80,
+      "bmi": 26.12
+    },
+    "diet_plan": {
+      "plan_type": "Weight Loss",
+      "daily_calories": 1358,
+      "protein": "102g",
+      "carbs": "136g",
+      "fats": "45g",
+      "meals": [
+        "Breakfast: Oatmeal with berries and almonds",
+        "Lunch: Grilled chicken salad with olive oil",
+        "Snack: Greek yogurt with nuts",
+        "Dinner: Baked fish with steamed vegetables"
+      ]
+    },
+    "progress_records": []
+  },
+  "jane_smith": {
+    "name": "Jane Smith",
+    "age": 22,
+    "gender": "female",
+    "goal": "gain",
+    "start_date": "2025-09-08",
+    "initial_data": {
+      "height": 160,
+      "weight": 50,
+      "bmi": 19.53,
+      "bmr": 1310.36
+    },
+    "current_data": {
+      "height": 160,
+      "weight": 50,
+      "bmi": 19.53
+    },
+    "diet_plan": {
+      "plan_type": "Weight Gain",
+      "daily_calories": 1810,
+      "protein": "136g",
+      "carbs": "181g",
+      "fats": "60g",
+      "meals": [
+        "Breakfast: Protein smoothie with banana and peanut butter",
+        "Lunch: Chicken rice bowl with avocado",
+        "Snack: Protein bar and milk",
+        "Dinner: Lean beef with quinoa and vegetables"
+      ]
+    },
+    "progress_records": []
+  },
+  "krishna": {
+    "name": "krishna",
+    "age": 20,
+    "gender": "male",
+    "goal": "gain",
+    "start_date": "2025-09-08",
+    "initial_data": {
+      "height": 100.7,
+      "weight": 60.0,
+      "bmi": 59.17,
+      "bmr": 1261.9
+    },
+    "current_data": {
+      "height": 100.7,
+      "weight": 67.0,
+      "bmi": 66.07
+    },
+    "diet_plan": {
+      "plan_type": "Weight Gain",
+      "daily_calories": 1762,
+      "protein": "132g",
+      "carbs": "176g",
+      "fats": "59g",
+      "meals": [
+        "Breakfast: Protein smoothie with banana and peanut butter",
+        "Lunch: Chicken rice bowl with avocado",
+        "Snack: Protein bar and milk",
+        "Dinner: Lean beef with quinoa and vegetables"
+      ]
+    },
+    "progress_records": [
+      {
+        "date": "2025-09-08",
+        "height": 100.7,
+        "weight": 60.0,
+        "bmi": 59.17
+      },
+      {
+        "date": "2025-09-08",
+        "height": 100.7,
+        "weight": 67.0,
+        "bmi": 66.07
+      }
+    ]
+  }
+}

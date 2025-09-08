@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}3-Month Analysis - Gym Analysis System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 style="text-align: center; margin-bottom: 30px;">3-Month Progress Analysis 📈</h2>
+    
+    {% if analysis %}
+    <div style="text-align: center; margin-bottom: 30px;">
+        <h3>{{ analysis.user_name }}</h3>
+        <p style="color: #666;">Goal: {{ analysis.goal|title }} | Time Period: {{ analysis.months_passed }} months</p>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 30px;">
+        <div>
+            <h3>Initial Stats</h3>
+            <div style="background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                <p><strong>Height:</strong> {{ analysis.initial_stats.height }} cm</p>
+                <p><strong>Weight:</strong> {{ analysis.initial_stats.weight }} kg</p>
+                <p><strong>BMI:</strong> {{ analysis.initial_stats.bmi }}</p>
+            </div>
+        </div>
+        
+        <div>
+            <h3>Current Stats</h3>
+            <div style="background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                <p><strong>Height:</strong> {{ analysis.current_stats.height }} cm</p>
+                <p><strong>Weight:</strong> {{ analysis.current_stats.weight }} kg</p>
+                <p><strong>BMI:</strong> {{ analysis.current_stats.bmi }}</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-value" style="color: {% if analysis.changes.weight > 0 %}#e74c3c{% else %}#27ae60{% endif %};">
+                {{ "+" if analysis.changes.weight > 0 else "" }}{{ analysis.changes.weight }}
+            </div>
+            <div>Weight Change (kg)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" style="color: {% if analysis.changes.height > 0 %}#27ae60{% else %}#e74c3c{% endif %};">
+                {{ "+" if analysis.changes.height > 0 else "" }}{{ analysis.changes.height }}
+            </div>
+            <div>Height Change (cm)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" style="color: {% if analysis.changes.bmi > 0 %}#e74c3c{% else %}#27ae60{% endif %};">
+                {{ "+" if analysis.changes.bmi > 0 else "" }}{{ analysis.changes.bmi }}
+            </div>
+            <div>BMI Change</div>
+        </div>
+    </div>
+    
+    <div style="text-align: center; margin: 30px 0;">
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 10px; display: inline-block;">
+            <h3>Success Rate</h3>
+            <div style="font-size: 1.5em; font-weight: bold;">{{ analysis.success_rate }}</div>
+        </div>
+    </div>
+    
+    <div style="margin-top: 30px;">
+        <h3>Personalized Recommendations</h3>
+        <ul class="meal-list">
+            {% for recommendation in analysis.recommendations %}
+            <li>{{ recommendation }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    
+    <div style="margin-top: 30px; background: #fff3cd; padding: 20px; border-radius: 8px; border-left: 4px solid #ffc107;">
+        <h3>🎯 Keep Going!</h3>
+        <p>Consistency is key to achieving your fitness goals. Keep tracking your progress and following your personalized plan!</p>
+    </div>
+    
+    {% endif %}
+    
+    <div style="text-align: center; margin-top: 20px;">
+        <a href="{{ url_for('dashboard') }}" style="color: #667eea;">← Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}
